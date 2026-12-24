@@ -1,24 +1,24 @@
 {
   "format": "ai-ready-release-v1",
-  "version": "2026.12.24-14",
+  "version": "2026.12.24-15",
   "date": "2026-12-24",
-  "source_files": 110,
+  "source_files": 111,
   "files": {
     "ACCEPTANCE.md": {
       "bytes": 7070,
       "sha256": "1d5b353c1f59de2d4e6273082e6121667d3d4621aa0dd0b581d62b4c1e2aa4bd"
     },
     "CHANGELOG.md": {
-      "bytes": 2420,
-      "sha256": "cd4088974468b8938b056089d906f31782b33b782f3a938f6b2ba85aa54f41a1"
+      "bytes": 3000,
+      "sha256": "4608971fa7ec0bceab4b83a4d60fe23e5abe0648c4020546be65b9bfcc059d34"
     },
     "OPERATIONS.md": {
       "bytes": 6250,
       "sha256": "1871a0fdf82aa919dcb1c095c4de2dcfcccee36ce6a28ce89eb0f188bb610a8c"
     },
     "README.md": {
-      "bytes": 16710,
-      "sha256": "86056f5c3dbd851a16378338aa2dd18bdddd24bddbfeae57e645be80633dcdeb"
+      "bytes": 16953,
+      "sha256": "313c28dd56826c40d4ecfbf320c8b02f9bf4c110b50a86b280006730d46e471f"
     },
     "SECURITY.md": {
       "bytes": 3696,
@@ -29,16 +29,16 @@
       "sha256": "9d9c910606de69eb10f4d40e4d6bb2478ae65f8c55fdc238b69ca8103df57ada"
     },
     "ai-ready-review.zip": {
-      "bytes": 1271148,
-      "sha256": "87c25adad8cd8ab25efb19b8d026266d9a9041fe948bbf97665c2c1473a658e7"
+      "bytes": 1286792,
+      "sha256": "db4f0702ab84fb9537359bb84173855cc98fb4e8a2bd38711f050c3146ef5afb"
     },
     "index.html": {
-      "bytes": 3047718,
-      "sha256": "774c73da82152d5076d73c6869bf490caa4d7b27455cf16394626386f70d1441"
+      "bytes": 3050263,
+      "sha256": "05b4bc57d66a58b033617fc239bff4413c0627966963ac0d13c9d1d66f4247a6"
     },
     "release.json": {
       "bytes": 69,
-      "sha256": "1434e6acd8724e0d93dc70d917464a7fe37b69cdd7d103e87b5d07ad2ef14962"
+      "sha256": "2962934b8f2e37c1d0a097443bba0f4973424bdd89db1a99044ea89e8536e0de"
     }
   }
 }
