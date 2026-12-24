@@ -1,36 +1,44 @@
 {
   "format": "ai-ready-release-v1",
-  "version": "2026.12.24-11",
+  "version": "2026.12.24-12",
   "date": "2026-12-24",
-  "source_files": 99,
+  "source_files": 103,
   "files": {
     "ACCEPTANCE.md": {
-      "bytes": 3740,
-      "sha256": "8ca08f43612288c8b27311d54b2061fe46af155b038e1bd60b9a5b566aa6edc6"
+      "bytes": 7070,
+      "sha256": "1d5b353c1f59de2d4e6273082e6121667d3d4621aa0dd0b581d62b4c1e2aa4bd"
+    },
+    "CHANGELOG.md": {
+      "bytes": 1312,
+      "sha256": "dead289aac451df5cdc58780970b0c7f8ed2271085005279f6a90ecffac1e3e3"
     },
     "OPERATIONS.md": {
-      "bytes": 5261,
-      "sha256": "559486504419a2394a4e5e312847439242408b65347d4cecb356731d37c9f466"
+      "bytes": 6250,
+      "sha256": "1871a0fdf82aa919dcb1c095c4de2dcfcccee36ce6a28ce89eb0f188bb610a8c"
     },
     "README.md": {
-      "bytes": 14515,
-      "sha256": "44dd1fbbf153012fe86f4a35c6adf017da75385d641ad6f21d161e80fe27f1f6"
+      "bytes": 15055,
+      "sha256": "a971ddd3d9b0106d77522f8c98e7181cbd02acdd099facdc1e5abc1bc2676c55"
+    },
+    "SECURITY.md": {
+      "bytes": 3696,
+      "sha256": "3d591913f0a45d4f4248e57ad4e99fd8436d84b8aeb9cac7899f1c5884a5ba42"
     },
     "THIRD_PARTY_NOTICES.txt": {
       "bytes": 17778,
       "sha256": "9d9c910606de69eb10f4d40e4d6bb2478ae65f8c55fdc238b69ca8103df57ada"
     },
     "ai-ready-review.zip": {
-      "bytes": 1232691,
-      "sha256": "37abb53893bf875a6731d8ba5e667558f51221a3171089574ea24225d8bdcb6f"
+      "bytes": 1243656,
+      "sha256": "8828a74f38c2f6f2b422f983791604f50d9ac2cf67ddf6747f2a2ff4fd31c379"
     },
     "index.html": {
-      "bytes": 3024054,
-      "sha256": "a1c33cea497ad8b48d8072d821018379ef9f2dd8e2d2adb65411cc5fe4cc1180"
+      "bytes": 3026966,
+      "sha256": "2be8ba29bdebcbffbda45b7695be3505b79a4e31cd6d75bcf5fa54b8ed4429c2"
     },
     "release.json": {
       "bytes": 69,
-      "sha256": "ef469035df3d47d53be7c50d8d7686e396adccd10ea855167f6632e61d86b0c2"
+      "sha256": "5192f4e12698e80d631324336257c1b8f547345d906674850f52813bb8a0b6d1"
     }
   }
 }
