@@ -14,10 +14,13 @@ npm run check
 npm test
 npm run build
 node quality.mjs
+npm run audit
 python3 pack-release.py --output ../release-output
 ```
 
 品質檢查會確認公開來源白名單、版本字串、鎖定依賴、14 表規格、禁止外連的網頁政策及不應出現的執行／儲存 API。這些檢查不能證明沒有所有漏洞，也不能取代檔案授權或教學內容審查。
+
+`npm run audit` 另向 npm 公告資料庫查核目前 lockfile 的正式與開發依賴，低風險以上會回傳失敗；需連網執行。此指令屬發布前人工執行的依賴檢查，尚未納入 GitHub CI。
 
 修改 `release.json` 的版本後再建置。不要只改 `index.html`，否則來源無法重建。發布前另外用瀏覽器走一次受影響流程：上傳示例、確認課綱、人工核對、草稿恢復、教師回覆匯入及交付下載。使用虛構資料，避免將真實教案帶入測試記錄。
 
