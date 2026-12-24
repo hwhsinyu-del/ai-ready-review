@@ -1,0 +1,91 @@
+name: Verify static release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'ai-ready-review.zip'
+      - 'index.html'
+      - 'release*.json'
+      - '.github/workflows/verify.yml'
+  pull_request:
+    paths:
+      - 'ai-ready-review.zip'
+      - 'index.html'
+      - 'release*.json'
+      - '.github/workflows/verify.yml'
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, verified in actions/checkout
+        with:
+          persist-credentials: false
+      - name: Extract bounded public source archive
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import stat, zipfile
+          root=Path('source-check')
+          with zipfile.ZipFile('ai-ready-review.zip') as z:
+              entries=z.infolist()
+              if not 1<=len(entries)<=250 or sum(i.file_size for i in entries)>40_000_000:
+                  raise SystemExit('Unexpected source archive size')
+              seen=set()
+              for i in entries:
+                  name=i.filename
+                  p=PurePosixPath(name)
+                  if not name or '\\' in name or p.is_absolute() or any(x in ('..','') for x in p.parts) or name in seen or i.file_size>8_000_000 or stat.S_ISLNK(i.external_attr>>16):
+                      raise SystemExit('Unsafe or duplicate archive entry')
+                  seen.add(name)
+                  target=root.joinpath(*p.parts)
+                  if i.is_dir():target.mkdir(parents=True,exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True,exist_ok=True)
+                      target.write_bytes(z.read(i))
+          for required in ('package.json','package-lock.json','build.mjs','quality.mjs','release.json'):
+              if not (root/required).is_file():raise SystemExit('Incomplete source archive')
+          PY
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, verified in actions/setup-node
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        working-directory: source-check
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Type-check, test and rebuild
+        working-directory: source-check
+        run: |
+          npm run check
+          npm test
+          npm run build
+          node quality.mjs
+      - name: Verify published build and release manifest
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          root=Path('.')
+          if (root/'source-check/index.html').read_bytes()!=(root/'index.html').read_bytes():
+              raise SystemExit('Published index does not match source build')
+          if (root/'source-check/.github/workflows/verify.yml').read_bytes()!=(root/'.github/workflows/verify.yml').read_bytes():
+              raise SystemExit('Source workflow does not match repository workflow')
+          release=json.loads((root/'release.json').read_text())
+          manifest=json.loads((root/'release-manifest.json').read_text())
+          if manifest.get('format')!='ai-ready-release-v1' or manifest.get('version')!=release.get('version'):
+              raise SystemExit('Release version mismatch')
+          for name,item in manifest['files'].items():
+              if Path(name).name!=name or not (root/name).is_file():raise SystemExit('Invalid manifest file')
+              data=(root/name).read_bytes()
+              if len(data)!=item['bytes'] or hashlib.sha256(data).hexdigest()!=item['sha256']:
+                  raise SystemExit('Manifest mismatch: '+name)
+          print('PASS published HTML reproduces exactly; release files match manifest')
+          PY
