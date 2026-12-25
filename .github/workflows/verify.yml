@@ -2,8 +2,8 @@ name: Verify and deploy static release
 on:
   workflow_dispatch:
   schedule:
-    # Monday 09:23 in Asia/Taipei. Audit/check only; never scheduled deployment.
-    - cron: '23 1 * * 1'
+    # Daily 09:23 in Asia/Taipei. Audit/check only; never scheduled deployment.
+    - cron: '23 1 * * *'
   push:
     branches: [main]
     paths:
@@ -74,11 +74,33 @@ jobs:
         run: npm run audit
       - name: Type-check, test and rebuild
         working-directory: source-check
+        shell: bash
         run: |
+          set -o pipefail
+          mkdir -p ../qa
           npm run check
-          npm test
+          npm test 2>&1 | tee ../qa/tests.log
           npm run build
-          node quality.mjs
+          node quality.mjs 2>&1 | tee ../qa/quality.log
+        env:
+          QA_REPORT: ${{ github.workspace }}/qa/defects.json
+      - name: Hand the same source to the browser test
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0, verified in actions/upload-artifact
+        with:
+          name: tested-source
+          path: |
+            source-check
+            !source-check/node_modules
+          include-hidden-files: false
+          retention-days: 1
+      - name: Keep the test record
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0, verified in actions/upload-artifact
+        with:
+          name: qa-record-${{ github.run_number }}
+          path: qa
+          if-no-files-found: ignore
+          retention-days: 90
       - name: Verify published build and release manifest
         shell: bash
         run: |
@@ -129,9 +151,42 @@ jobs:
         with:
           path: _site
           retention-days: 1
+  browser:
+    # Upload to finished files in a real browser, once per domain. Synthetic lessons only.
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0, verified in actions/download-artifact
+        with:
+          name: tested-source
+          path: source-check
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, verified in actions/setup-node
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        working-directory: source-check
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Six domains, upload to delivery
+        working-directory: source-check
+        run: npm run e2e
+        env:
+          E2E_OUT: ${{ github.workspace }}/e2e
+      - name: Keep the browser record
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0, verified in actions/upload-artifact
+        with:
+          name: e2e-record-${{ github.run_number }}
+          path: |
+            e2e/e2e-report.json
+            e2e/*.png
+            e2e/*完整定稿.*
+          if-no-files-found: ignore
+          retention-days: 90
   deploy:
     # No always()/continue-on-error: any failed check prevents this job from running.
-    needs: verify
+    needs: [verify, browser]
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 10
