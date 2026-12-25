@@ -28,9 +28,13 @@ python3 pack-release.py --output ../release-output
 
 將產生目錄中的 `index.html`、`ai-ready-review.zip`、`README.md`、`OPERATIONS.md`、`ACCEPTANCE.md`、`THIRD_PARTY_NOTICES.txt`、`release.json`、`release-manifest.json`，以及存在時的 `SECURITY.md`、`CHANGELOG.md` 一起更新到 GitHub。不要另外編輯 manifest。
 
-`.github/workflows/verify.yml` 在更新來源／網頁／版本資料或手動觸發時，解開來源、安裝 lockfile 依賴、做型別檢查、測試、重建，最後逐位元比對已發布的網頁及 manifest。驗證工作只使用 `contents: read`，不讀取專案 secrets、不回寫程式。只有通過驗證的 main 推送或手動執行，才能進入相依的 deploy 工作；PR 與每週排程僅檢查，不部署。deploy 工作限定 `pages: write`、`id-token: write`，將白名單目錄的產物交給 GitHub Pages。
+`.github/workflows/verify.yml` 在更新來源／網頁／版本資料或手動觸發時，解開來源、安裝 lockfile 依賴、做型別檢查、測試、重建，最後逐位元比對已發布的網頁及 manifest。驗證工作只使用 `contents: read`，不讀取專案 secrets、不回寫程式。只有通過驗證的 main 推送或手動執行，才能進入相依的 deploy 工作；PR 與每日排程僅檢查，不部署。deploy 工作限定 `pages: write`、`id-token: write`，將白名單目錄的產物交給 GitHub Pages。
 
-GitHub Settings → Pages 的 Source 必須設為 GitHub Actions。部署依賴同次 verify 成功，任一測試、依賴公告掃描或發布檔比對失敗，均不得更新正式站，前一版繼續提供服務。修改此設定前先完成並驗證工作流程；不要改回分支直接發布。這個門檻防止一般錯誤發布，不能阻止具管理權限的人自行修改工作流程或設定。
+`browser` 工作以真正的 Chrome 開啟網頁，六領域各用一包合成教材，由上傳、內建比對、匯入 ChatGPT 回傳、逐欄確認、兩份自評做到下載結案，再將定稿 Excel、Word 與審查包逐格比對已知答案。本機執行：`npm run build` 後 `npm run e2e`，可加領域名稱只跑一科；找不到 Chrome 時用 `CHROME=路徑` 指定。
+
+每次執行的測試紀錄保留 90 天，在 GitHub Actions 該次執行頁面的 Artifacts 下載：`qa-record` 含版本、提交及各缺陷編號的結果，`e2e-record` 含六領域結果與定稿樣本。缺陷清單在原始碼的 `QA-LEDGER.json`，新增一項「已修正」缺陷時，`defects.test.mts` 必須有同編號的測試，否則檢查不通過。
+
+GitHub Settings → Pages 的 Source 必須設為 GitHub Actions。部署依賴同次 verify 與 browser 成功，任一測試、依賴公告掃描或發布檔比對失敗，均不得更新正式站，前一版繼續提供服務。修改此設定前先完成並驗證工作流程；不要改回分支直接發布。這個門檻防止一般錯誤發布，不能阻止具管理權限的人自行修改工作流程或設定。
 
 固定使用官方 Actions 的完整 commit；升級時核對官方儲存庫的 SHA 及發布說明。參考 [GitHub 的安全使用說明](https://docs.github.com/en/actions/reference/security/secure-use)。
 
