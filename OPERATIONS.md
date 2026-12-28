@@ -24,6 +24,10 @@ python3 pack-release.py --output ../release-output
 
 修改 `release.json` 的版本後再建置。不要只改 `index.html`，否則來源無法重建。發布前另外用瀏覽器走一次受影響流程：上傳示例、確認課綱、人工核對、草稿恢復、教師回覆匯入及交付下載。使用虛構資料，避免將真實教案帶入測試記錄。
 
+## 更新官方課綱
+
+課綱修訂時，由維護人員依原始碼的 `kb/README.md` 重新擷取官方 PDF，再更新 `lib/official-index.json`、`lib/official-kb.json` 與 `lib/curriculumCatalog.ts` 的指紋。條文若與登錄的指紋不同，`npm test` 會失敗。不要直接用文字編輯器修改條文。`knowledge-private.json` 含尚未確認可轉載的原文，不得提交到公開專案；發布檢查只允許該檔的筆數、文件名稱與指紋。
+
 ## 發布與自動檢查
 
 將產生目錄中的 `index.html`、`ai-ready-review.zip`、`README.md`、`OPERATIONS.md`、`ACCEPTANCE.md`、`THIRD_PARTY_NOTICES.txt`、`release.json`、`release-manifest.json`，以及存在時的 `SECURITY.md`、`CHANGELOG.md` 一起更新到 GitHub。不要另外編輯 manifest。
