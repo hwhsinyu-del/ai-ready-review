@@ -1,44 +1,44 @@
 {
   "format": "ai-ready-release-v1",
-  "version": "2026.12.28-4",
+  "version": "2026.12.28-5",
   "date": "2026-12-28",
-  "source_files": 180,
+  "source_files": 194,
   "files": {
     "ACCEPTANCE.md": {
-      "bytes": 7070,
-      "sha256": "1d5b353c1f59de2d4e6273082e6121667d3d4621aa0dd0b581d62b4c1e2aa4bd"
+      "bytes": 7735,
+      "sha256": "02695ec9232d6e40afc14c69e8e5cbf8fba46ac801bdc88cc7779c8105469e57"
     },
     "CHANGELOG.md": {
-      "bytes": 14652,
-      "sha256": "b1afef9e6d7732c0e79b453f9f61dc567f9696f6ecc710888736244f35c5ed30"
+      "bytes": 16070,
+      "sha256": "82ce0fda44f9e2e777fda63c5fc7d463111298f1011c4beec1bab9a534d89e05"
     },
     "OPERATIONS.md": {
-      "bytes": 7021,
-      "sha256": "9c9535acb051afd21f9673c3fae4e36d4a5a6e433ad89dd6c1402fd0dbadc75c"
+      "bytes": 7497,
+      "sha256": "68ff16b95a29761f0e78f60f6bea541cda5e9ddf7301fffbb1ca885c02d2552f"
     },
     "README.md": {
-      "bytes": 17601,
-      "sha256": "8372237458f43924534c84f1693d448ec886767a354bd11212e633c96b7d4cf7"
+      "bytes": 18614,
+      "sha256": "2adf6de70b295a3cff3647fc9a6dff47c455aa304e498d4bf978a27221237b4d"
     },
     "SECURITY.md": {
-      "bytes": 3696,
-      "sha256": "3d591913f0a45d4f4248e57ad4e99fd8436d84b8aeb9cac7899f1c5884a5ba42"
+      "bytes": 3892,
+      "sha256": "a1d445bc549708a407bc01103f65f873113ad55590b6f0a8c023c38376d950f3"
     },
     "THIRD_PARTY_NOTICES.txt": {
       "bytes": 17778,
       "sha256": "9d9c910606de69eb10f4d40e4d6bb2478ae65f8c55fdc238b69ca8103df57ada"
     },
     "ai-ready-review.zip": {
-      "bytes": 1539447,
-      "sha256": "eacd840b3a8c92de6807fe1239c2c941e8099f4e43887e0f225247cfd1bc2f5f"
+      "bytes": 1622390,
+      "sha256": "6c7c8d75986e6d9e614999db0e905fccfda1201dab976286eca0ea5c34afc00a"
     },
     "index.html": {
-      "bytes": 3159823,
-      "sha256": "e42d9ab903a71756330ffc22a5b109d3f5e683306988ee299efc118621f69322"
+      "bytes": 3236709,
+      "sha256": "73c34265d38ac010c690c941299c6ac93a23ac34773cbb9215020ba272f8002d"
     },
     "release.json": {
       "bytes": 68,
-      "sha256": "cbf80b72709edafc817a14de54c0b8c77eec888dc7c26e3406e88ab54382eafe"
+      "sha256": "f10c287ac84247969cb264dda76d02e0d599370aedd1f01333f4d110f880c17c"
     }
   }
 }
